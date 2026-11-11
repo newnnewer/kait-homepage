@@ -1,0 +1,7 @@
+{{ define "main" }}
+<article>
+  <h1>{{ .Title }}</h1>
+  {{ if not .Date.IsZero }}<p class="meta"><time>{{ .Date | time.Format "2006년 1월 2일" }}</time>{{ with .Params.categories }} · {{ delimit . ", " }}{{ end }}</p>{{ end }}
+  <div class="body">{{ partial "content.html" . }}</div>
+</article>
+{{ end }}

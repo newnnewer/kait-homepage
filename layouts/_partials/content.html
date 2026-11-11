@@ -1,0 +1,4 @@
+{{/* 본문에 유튜브 주소만 있는 줄은 영상으로 바꿔 보여 준다 */}}
+{{ $re := `<p><a href="https://(?:www\.)?(?:youtube\.com/watch\?v=|youtu\.be/)([\w-]+)[^"]*"[^>]*>[^<]*</a></p>` }}
+{{ $to := `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/$1" title="YouTube 영상" loading="lazy" allowfullscreen></iframe></div>` }}
+{{ .Content | replaceRE $re $to | safeHTML }}

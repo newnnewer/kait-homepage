@@ -1,0 +1,31 @@
+# KAIT 홈페이지 설정
+baseURL = "/"
+title = "한국정보교사연합회"
+locale = "ko"
+defaultContentLanguage = "ko"
+hasCJKLanguage = true
+timeZone = "Asia/Seoul"
+
+# 시험판: 분류 페이지, RSS, 사이트맵은 만들지 않는다
+disableKinds = ["taxonomy", "term", "rss", "sitemap"]
+
+# 글 주소는 각 글 머리말의 slug 값으로 만든다: /post/slug/ (Wix 주소와 같음)
+[permalinks.page]
+  post = "/post/:slug/"
+
+[params]
+  # 임시 주소에 있는 동안 true. 도메인을 연결할 때 false로 바꾼다.
+  noindex = true
+
+[[menus.main]]
+  name = "소개"
+  pageRef = "/"
+  weight = 1
+[[menus.main]]
+  name = "공지사항"
+  pageRef = "/notice"
+  weight = 2
+[[menus.main]]
+  name = "정보교육소식지"
+  pageRef = "/정보교육소식지"
+  weight = 3

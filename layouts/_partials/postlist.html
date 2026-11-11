@@ -1,0 +1,14 @@
+<ul class="post-list">
+{{ range $p := . }}
+  {{/* 목록의 작은 그림은 본문에 처음 나오는 이미지를 쓴다 */}}
+  {{ $thumb := false }}
+  {{ with findRESubmatch `!\[[^\]]*\]\(([^)\s]+)\)` .RawContent 1 }}{{ $thumb = $p.Resources.Get (index (index . 0) 1) | default false }}{{ end }}
+  <li>
+    <a href="{{ .RelPermalink }}">
+      {{ with $thumb }}<img src="{{ .RelPermalink }}" alt="" loading="lazy">{{ else }}<span class="noimg"></span>{{ end }}
+      <span class="t">{{ .Title }}</span>
+      <time>{{ .Date | time.Format "2006년 1월 2일" }}</time>
+    </a>
+  </li>
+{{ end }}
+</ul>
