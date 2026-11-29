@@ -28,7 +28,7 @@ collections:
     sortable_fields: [date, title]
     fields:
       - { label: 제목, name: title, widget: string }
-      - { label: 날짜, name: date, widget: datetime }
+      - { label: 날짜, name: date, widget: datetime, format: "YYYY-MM-DDTHH:mm:ss+09:00" }
       - { label: 본문, name: body, widget: markdown }
       - { label: 옛 주소, name: original_url, widget: hidden, required: false }
 
@@ -45,7 +45,7 @@ collections:
     sortable_fields: [date, title]
     fields:
       - { label: 제목, name: title, widget: string, hint: "예: 정보교육소식지 2026년 3월호" }
-      - { label: 날짜, name: date, widget: datetime }
+      - { label: 날짜, name: date, widget: datetime, format: "YYYY-MM-DDTHH:mm:ss+09:00" }
       - label: 소식지 이미지
         name: images
         widget: image

@@ -1,6 +1,6 @@
 ---
 title: 소식지 시험 (Pages CMS)
-date: 2026-11-29T23:37
+date: 2026-11-29T23:37:00+09:00
 images:
   - /uploads/IMG_0392.jpg
   - /uploads/IMG_0395.jpg

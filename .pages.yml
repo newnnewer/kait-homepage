@@ -19,7 +19,7 @@ content:
       fields: [title, date]
     fields:
       - { name: title, label: 제목, type: string, required: true }
-      - { name: date, label: 날짜, type: date, options: { time: true } }
+      - { name: date, label: 날짜, type: date }
       - { name: body, label: 본문, type: rich-text }
 
   - name: infoletter
@@ -36,6 +36,6 @@ content:
       fields: [title, date]
     fields:
       - { name: title, label: 제목, type: string, required: true }
-      - { name: date, label: 날짜, type: date, options: { time: true } }
+      - { name: date, label: 날짜, type: date }
       - { name: images, label: 소식지 이미지, type: image, list: true }
       - { name: body, label: 덧붙이는 글, type: rich-text }
