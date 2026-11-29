@@ -1,8 +1,6 @@
 ---
 title: "[홍보] 2024년 청소년 SW 동행 프로젝트 참여 동아리 신청"
 date: 2024-04-17T21:59:00+09:00
-categories: ["Notice"]
-slug: "홍보-2024년-청소년-sw-동행-프로젝트-참여-동아리-신청"
 original_url: "https://www.kait.re.kr/post/홍보-2024년-청소년-sw-동행-프로젝트-참여-동아리-신청"
 ---
 

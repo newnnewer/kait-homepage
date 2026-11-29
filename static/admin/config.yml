@@ -1,0 +1,55 @@
+# Sveltia CMS 설정 (Decap CMS와 호환)
+# 편집기 주소: https://(사이트 주소)/admin/
+
+backend:
+  name: github
+  repo: newnnewer/kait-homepage
+  branch: main
+
+site_url: https://new.kait.re.kr
+locale: ko
+
+# 게시판 밖에서 올리는 파일이 들어가는 곳 (게시판 글의 이미지는 글 폴더에 저장된다)
+media_folder: static/uploads
+public_folder: /uploads
+
+collections:
+  - name: notice
+    label: 공지사항
+    label_singular: 공지
+    folder: content/notice
+    create: true
+    # 글 하나당 폴더 하나: content/notice/20260303/index.md + images/
+    path: "{{slug}}/index"
+    slug: "{{year}}{{month}}{{day}}"
+    media_folder: images
+    public_folder: images
+    summary: "{{title}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: 제목, name: title, widget: string }
+      - { label: 날짜, name: date, widget: datetime }
+      - { label: 본문, name: body, widget: markdown }
+      - { label: 옛 주소, name: original_url, widget: hidden, required: false }
+
+  - name: infoletter
+    label: 정보교육소식지
+    label_singular: 소식지
+    folder: content/infoletter
+    create: true
+    path: "{{slug}}/index"
+    slug: "{{year}}{{month}}{{day}}"
+    media_folder: images
+    public_folder: images
+    summary: "{{title}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: 제목, name: title, widget: string, hint: "예: 정보교육소식지 2026년 3월호" }
+      - { label: 날짜, name: date, widget: datetime }
+      - label: 소식지 이미지
+        name: images
+        widget: image
+        multiple: true
+        hint: 여러 장을 한 번에 올릴 수 있습니다. 위에서부터 순서대로 보입니다.
+      - { label: 덧붙이는 글, name: body, widget: markdown, required: false }
+      - { label: 옛 주소, name: original_url, widget: hidden, required: false }

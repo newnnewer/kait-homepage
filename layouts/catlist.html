@@ -1,7 +1,0 @@
-{{ define "main" }}
-<h1>{{ .Title }}</h1>
-{{ .Content }}
-{{/* 머리말의 category 값과 같은 분류의 글을 최신순으로 모은다 */}}
-{{ $posts := where (where site.RegularPages "Section" "post") "Params.categories" "intersect" (slice .Params.category) }}
-{{ partial "postlist.html" $posts.ByDate.Reverse }}
-{{ end }}

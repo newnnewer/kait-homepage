@@ -6,16 +6,19 @@ defaultContentLanguage = "ko"
 hasCJKLanguage = true
 timeZone = "Asia/Seoul"
 
-# 시험판: 분류 페이지, RSS, 사이트맵은 만들지 않는다
+# 편집기가 저장한 시각이 빌드 시각보다 조금 늦어도 글이 빠지지 않게 한다
+buildFuture = true
+
+# 분류 페이지, RSS, 사이트맵은 만들지 않는다
 disableKinds = ["taxonomy", "term", "rss", "sitemap"]
 
-# 글 주소는 각 글 머리말의 slug 값으로 만든다: /post/slug/ (Wix 주소와 같음)
-[permalinks.page]
-  post = "/post/:slug/"
+# 글 주소는 폴더 이름 그대로다: content/notice/20260303/ → /notice/20260303/
 
 [params]
   # 임시 주소에 있는 동안 true. 도메인을 연결할 때 false로 바꾼다.
   noindex = true
+  # 글이 들어가는 게시판(content 아래 폴더 이름)
+  boards = ["notice", "infoletter"]
 
 [[menus.main]]
   name = "소개"
@@ -27,5 +30,5 @@ disableKinds = ["taxonomy", "term", "rss", "sitemap"]
   weight = 2
 [[menus.main]]
   name = "정보교육소식지"
-  pageRef = "/정보교육소식지"
+  pageRef = "/infoletter"
   weight = 3

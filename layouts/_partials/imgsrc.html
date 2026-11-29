@@ -1,0 +1,4 @@
+{{/* 이미지 경로를 화면에 쓸 주소로 바꾼다. "/"로 시작하면 그대로, 아니면 글 폴더 기준. */}}
+{{ $src := .src }}
+{{ if not (or (hasPrefix $src "/") (hasPrefix $src "http")) }}{{ $src = print .page.RelPermalink $src }}{{ end }}
+{{ return $src }}

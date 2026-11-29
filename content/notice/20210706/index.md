@@ -1,8 +1,6 @@
 ---
 title: "[동영상] 상상은 현실이 된다! 삼성 주니어 SW 아카데미"
 date: 2021-07-06T15:03:00+09:00
-categories: ["Notice"]
-slug: "동영상-상상은-현실이-된다-삼성-주니어-sw-아카데미"
 original_url: "https://www.kait.re.kr/post/동영상-상상은-현실이-된다-삼성-주니어-sw-아카데미"
 ---
 

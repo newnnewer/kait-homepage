@@ -1,8 +1,6 @@
 ---
 title: "[기사] [시론] 꼭 배워야 할 것이 바뀌고 있다."
 date: 2021-11-26T14:13:00+09:00
-categories: ["Notice"]
-slug: "기사-시론-꼭-배워야-할-것이-바뀌고-있다"
 original_url: "https://www.kait.re.kr/post/기사-시론-꼭-배워야-할-것이-바뀌고-있다"
 ---
 
