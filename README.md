@@ -18,6 +18,7 @@ Hugo로 사이트를 다시 만들어 게시한다(1~2분).
   - `_headers`, `robots.txt` 검색 차단(임시 주소에 있는 동안만)
   - `admin/` Sveltia CMS 편집기(`/admin/`으로 접속). 설정은 `admin/config.yml`
   - `uploads/` 편집기가 글 폴더 밖에 올린 파일
+- `tools/` 옮기기 도구. `migrate_posts.py`가 Wix 백업의 게시글을 `content/`로 옮기고 `_redirects`의 게시글 부분과 `posts_map.csv`(옛 주소 → 새 주소 표)를 만든다
 - `hugo.toml` 사이트 설정(이름, 메뉴, 게시판 목록)
 
 편집기는 Sveltia CMS를 쓴다(2026-11-30 결정). 같은 날 두 번째 글은 폴더 이름 뒤에 -1이 붙는다.
@@ -45,6 +46,7 @@ http://localhost:1313 을 연다.
 - 환경 변수: `HUGO_VERSION` = `0.169.0`
 
 ## 도메인을 연결할 때
+- `tools/` 옮기기 도구. `migrate_posts.py`가 Wix 백업의 게시글을 `content/`로 옮기고 `_redirects`의 게시글 부분과 `posts_map.csv`(옛 주소 → 새 주소 표)를 만든다
 - `hugo.toml`의 `noindex`를 `false`로 바꾼다.
 - `static/_headers`와 `static/robots.txt`를 지운다.
 - `static/_redirects`에 옛 주소 → 새 주소 표가 모두 들어 있는지 확인한다.
