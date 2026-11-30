@@ -4,8 +4,40 @@
 # 목록 페이지
 /정보교육소식지  /infoletter/  301
 
-# 페이지
+# 페이지: 옮긴 것
 /sfpc-history  /sfpc/history/  301
+/sfpc교재  /sfpc/textbook/  301
+/2021sfpc-summary  /sfpc/2021/  301
+/2022sfpc-summary  /sfpc/2022/  301
+/2023sfpc-summary  /sfpc/2023/  301
+/2024sfpc-summary  /sfpc/2024/  301
+/2025sfpc-summary  /sfpc/2025/  301
+/역대한마당  /conference/  301
+/2022정보교사한마당  /conference/2022/  301
+/2023kaitconference  /conference/2023/  301
+/2024정보교사컨퍼런스  /conference/2024/  301
+/2025정보교사한마당  /conference/2025/  301
+/복제-2025  /conference/2026/  301
+# 페이지: 옮기지 않고 가까운 페이지로 넘기는 것
+/복제-sfpc-소개  /sfpc/  301
+/2024sfpc  /sfpc/  301
+/복제-sfpc-참가-1  /sfpc/2022/  301
+/sfpc-1  /sfpc/2022/  301
+/복제-3-준비하기-전까지-공지  /sfpc/2022/  301
+/2022sfpc-info3  /sfpc/2022/  301
+/복제-sfpc-참가  /sfpc/2021/  301
+/복제-명예의-전당  /sfpc/2021/  301
+/2023esoflounge  /conference/2023/  301
+/복제-2022  /conference/  301
+/aitem  /book/  301
+/aitem/*  /book/  301
+/bookmark  /website/  301
+/members  /  301
+/resource  /  301
+/blank-1/*  /  301
+/temp  /notice/  301
+/temp/categories/infoletter  /infoletter/  301
+/temp/categories/*  /notice/  301
 
 # 게시글 (Wix의 /post/제목 → 게시판/날짜)
 # 게시글 시작 (tools/migrate_posts.py가 다시 쓴다. 직접 고치지 않는다)

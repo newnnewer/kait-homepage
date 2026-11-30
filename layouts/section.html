@@ -1,4 +1,13 @@
 {{ define "main" }}
 <h1>{{ .Title }}</h1>
+{{ if in site.Params.boards .Section }}
+{{/* 게시판(공지사항, 소식지): 글 목록 */}}
 {{ partial "postlist.html" .RegularPages.ByDate.Reverse }}
+{{ else }}
+{{/* 그 밖의 묶음(SFPC, 정보교사한마당): 그 폴더의 _index.md 내용을 보여 준다 */}}
+<div class="body">
+  {{ partial "content.html" . }}
+  {{ if .Params.posters }}{{ partial "posters.html" . }}{{ end }}
+</div>
+{{ end }}
 {{ end }}

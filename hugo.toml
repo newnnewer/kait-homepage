@@ -20,15 +20,81 @@ disableKinds = ["taxonomy", "term", "rss", "sitemap"]
   # 글이 들어가는 게시판(content 아래 폴더 이름)
   boards = ["notice", "infoletter"]
 
+# 메뉴. parent 가 있는 줄은 그 메뉴 아래에 펼쳐지는 하위 메뉴다.
+# identifier 는 하위 메뉴가 parent 로 가리키는 이름이다.
 [[menus.main]]
+  identifier = "about"
   name = "소개"
-  pageRef = "/"
+  url = "/organization/"
   weight = 1
 [[menus.main]]
-  name = "공지사항"
-  pageRef = "/notice"
+  parent = "about"
+  name = "조직구성"
+  url = "/organization/"
+  weight = 1
+[[menus.main]]
+  parent = "about"
+  name = "주요 연혁"
+  url = "/history/"
   weight = 2
 [[menus.main]]
-  name = "정보교육소식지"
-  pageRef = "/infoletter"
+  name = "주요활동"
+  url = "/works/"
+  weight = 2
+[[menus.main]]
+  identifier = "conference"
+  name = "정보교사한마당"
+  url = "/conference/2026/"
   weight = 3
+[[menus.main]]
+  parent = "conference"
+  name = "2026"
+  url = "/conference/2026/"
+  weight = 1
+[[menus.main]]
+  parent = "conference"
+  name = "역대 컨퍼런스"
+  url = "/conference/"
+  weight = 2
+[[menus.main]]
+  identifier = "sfpc"
+  name = "SFPC"
+  url = "/sfpc/"
+  weight = 4
+[[menus.main]]
+  parent = "sfpc"
+  name = "SFPC"
+  url = "/sfpc/"
+  weight = 1
+[[menus.main]]
+  parent = "sfpc"
+  name = "SFPC 역사"
+  url = "/sfpc/history/"
+  weight = 2
+[[menus.main]]
+  identifier = "bookmark"
+  name = "북마크"
+  url = "/book/"
+  weight = 5
+[[menus.main]]
+  parent = "bookmark"
+  name = "추천도서"
+  url = "/book/"
+  weight = 1
+[[menus.main]]
+  parent = "bookmark"
+  name = "웹사이트"
+  url = "/website/"
+  weight = 2
+[[menus.main]]
+  name = "공지사항"
+  url = "/notice/"
+  weight = 6
+[[menus.main]]
+  name = "정보교육소식지"
+  url = "/infoletter/"
+  weight = 7
+[[menus.main]]
+  name = "KAIT 유튜브"
+  url = "https://www.youtube.com/@kaiteachers"
+  weight = 8

@@ -5,11 +5,17 @@ body { margin:0; font-family: "Pretendard","Noto Sans KR","Apple SD Gothic Neo",
   color:var(--fg); background:var(--bg); line-height:1.75; word-break:keep-all; }
 a { color:var(--accent); }
 .site-header { display:flex; flex-wrap:wrap; gap:8px 24px; align-items:baseline; justify-content:space-between;
-  max-width:880px; margin:0 auto; padding:20px 16px; border-bottom:1px solid var(--line); }
+  max-width:1160px; margin:0 auto; padding:20px 16px; border-bottom:1px solid var(--line); }
 .site-name { font-weight:700; font-size:1.15rem; color:var(--fg); text-decoration:none; }
 nav { display:flex; flex-wrap:wrap; gap:4px 18px; }
 nav a { color:var(--fg); text-decoration:none; }
 nav a[aria-current] { color:var(--accent); font-weight:600; }
+/* 하위 메뉴: 데스크톱에서는 마우스를 올리면 펼쳐지고, 좁은 화면에서는 항상 펼쳐 둔다 */
+.menu-item { position:relative; }
+.submenu { display:none; position:absolute; top:100%; left:-12px; z-index:10; min-width:150px; padding:8px 0;
+  background:#fff; border:1px solid var(--line); border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,.08); }
+.submenu a { display:block; padding:6px 14px; white-space:nowrap; }
+.menu-item:hover .submenu, .menu-item:focus-within .submenu { display:block; }
 main { max-width:880px; margin:0 auto; padding:28px 16px 56px; }
 h1 { font-size:1.6rem; line-height:1.35; margin:0 0 8px; }
 h2 { font-size:1.2rem; margin:40px 0 12px; }
@@ -59,11 +65,20 @@ h2 { font-size:1.2rem; margin:40px 0 12px; }
 .poster ul { list-style:none; margin:12px 0 0; padding:10px 14px; background:#f4f6fa; border-radius:8px; }
 .poster li { padding:3px 0; }
 
+.posters.small { grid-template-columns:repeat(5, 1fr); gap:20px; }
+.body > ul, .body > ol { padding-left:1.4em; }
+
 @media (max-width: 900px) {
+  .posters.small { grid-template-columns:repeat(3, 1fr); }
+  .site-header { flex-direction:column; align-items:flex-start; }
+  nav { gap:6px 16px; align-items:flex-start; }
+  .submenu { display:flex; flex-direction:column; position:static; min-width:0; padding:0 0 4px; border:0; box-shadow:none; }
+  .submenu a { padding:0; font-size:.88rem; color:var(--muted); }
   .leaders, .cols-4 { grid-template-columns:repeat(2, 1fr); }
   .cols-3, .posters { grid-template-columns:repeat(2, 1fr); }
 }
 @media (max-width: 560px) {
   .wide { width:auto; left:auto; transform:none; }
   .cols-3, .cols-4, .posters { grid-template-columns:1fr; }
+  .posters.small { grid-template-columns:repeat(2, 1fr); }
 }

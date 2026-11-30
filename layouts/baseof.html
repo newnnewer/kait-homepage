@@ -11,7 +11,12 @@
   <header class="site-header">
     <a class="site-name" href="{{ "/" | relURL }}">{{ site.Title }}</a>
     <nav>
-      {{ range site.Menus.main }}<a href="{{ .URL }}"{{ if eq $.RelPermalink .URL }} aria-current="page"{{ end }}>{{ .Name }}</a>{{ end }}
+      {{ range site.Menus.main }}
+      <div class="menu-item">
+        <a href="{{ .URL }}"{{ if hasPrefix .URL "http" }} target="_blank" rel="noopener"{{ else if eq $.RelPermalink .URL }} aria-current="page"{{ end }}>{{ .Name }}</a>
+        {{ if .HasChildren }}<div class="submenu">{{ range .Children }}<a href="{{ .URL }}"{{ if eq $.RelPermalink .URL }} aria-current="page"{{ end }}>{{ .Name }}</a>{{ end }}</div>{{ end }}
+      </div>
+      {{ end }}
     </nav>
   </header>
   <main>{{ block "main" . }}{{ end }}</main>
