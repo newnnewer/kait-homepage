@@ -14,6 +14,7 @@
        작성 시각이 빠른 순으로 20210323, 20210323-1, 20210323-2 ... (편집기와 같은 규칙)
     4. 백업의 index.md와 images/를 content/<게시판>/<주소>/로 복사한다.
        머리말에서 categories 줄만 뺀다. 소식지는 본문의 이미지를 머리말 images 항목으로 옮긴다.
+       가로 1600픽셀을 넘는 이미지는 1600픽셀로 줄인다. Wix에 직접 올렸던 영상(mp4) 줄은 뺀다.
     5. static/_redirects의 게시글 부분을 다시 쓴다(옛 주소 → 새 주소).
     6. tools/posts_map.csv에 전체 159개의 "옛 주소 → 새 주소" 표를 남긴다.
 
@@ -29,10 +30,17 @@ from collections import defaultdict
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
+try:
+    from PIL import Image, ImageOps
+    Image.MAX_IMAGE_PIXELS = None
+except ImportError:  # Pillow가 없으면 이미지를 줄이지 않고 그대로 옮긴다
+    Image = None
+
+MAX_WIDTH = 1600  # 이보다 넓은 이미지는 이 폭으로 줄인다(원본은 백업에 남는다)
 REPO = Path(__file__).resolve().parent.parent
 BEGIN = "# 게시글 시작 (tools/migrate_posts.py가 다시 쓴다. 직접 고치지 않는다)"
 END = "# 게시글 끝"
-IMG_LINE = re.compile(r"^!\[[^\]]*\]\((images/[^)\s]+)\)\s*$")
+IMG_LINE = re.compile(r"^(?:[*-]\s+)?!\[[^\]]*\]\((images/[^)\s]+)\)\s*$")
 
 
 def board_of(row):
@@ -63,6 +71,9 @@ def convert(text, board):
         raise ValueError("머리말(---)을 찾지 못했다")
     head = [ln for ln in m.group(1).split("\n") if not ln.startswith("categories:")]
     body = m.group(2).strip("\n")
+    # Wix에 직접 올렸던 영상(mp4)은 사이트에 싣지 않는다. 그 줄은 빼고 본문의 원문 링크만 둔다.
+    body = "\n".join(ln for ln in body.split("\n") if "](../../files/" not in ln)
+    body = re.sub(r"\n{3,}", "\n\n", body)
     if board == "infoletter":
         images, rest = [], []
         for ln in body.split("\n"):
@@ -76,6 +87,23 @@ def convert(text, board):
             head += ['  - "%s"' % p for p in images]
         body = re.sub(r"\n{3,}", "\n\n", "\n".join(rest)).strip("\n")
     return "---\n" + "\n".join(head) + "\n---\n" + ("\n" + body + "\n" if body else "")
+
+
+def shrink(path):
+    """가로가 MAX_WIDTH를 넘는 이미지를 그 폭으로 줄인다. 줄였으면 1, 아니면 0."""
+    if Image is None:
+        return 0
+    with Image.open(path) as im:
+        if im.width <= MAX_WIDTH:
+            return 0
+        fmt = im.format
+        im = ImageOps.exif_transpose(im)
+        im = im.resize((MAX_WIDTH, round(im.height * MAX_WIDTH / im.width)), Image.LANCZOS)
+        if fmt == "JPEG":
+            im.convert("RGB").save(path, "JPEG", quality=85, optimize=True)
+        else:
+            im.save(path, fmt, optimize=True)
+    return 1
 
 
 def write_redirects(rows):
@@ -115,7 +143,7 @@ def main():
         sys.exit("작성일이 없는 글이 있어 멈춘다: %s" % no_date)
     assign_slugs(rows)
 
-    done, skipped = 0, []
+    done, skipped, shrunk = 0, [], 0
     for r in rows:
         if not r["작성일"].startswith(args.only):
             continue
@@ -131,6 +159,7 @@ def main():
         (dst / "index.md").write_text(convert(text, r["board"]), encoding="utf-8")
         if (src / "images").is_dir():
             shutil.copytree(src / "images", dst / "images")
+            shrunk += sum(shrink(p) for p in (dst / "images").iterdir())
         done += 1
 
     n = write_redirects(rows)
@@ -140,7 +169,9 @@ def main():
         for r in sorted(rows, key=lambda r: (r["작성일"], r["제목"])):
             w.writerow([r["작성일"], r["board"], "/%s/%s/" % (r["board"], r["slug"]), old_path(r), r["제목"]])
 
-    print("옮긴 글 %d개, _redirects의 게시글 줄 %d개" % (done, n))
+    print("옮긴 글 %d개, _redirects의 게시글 줄 %d개, 줄인 이미지 %d장" % (done, n, shrunk))
+    if Image is None:
+        print("주의: Pillow가 없어 큰 이미지를 줄이지 못했다. pip install pillow 뒤에 다시 돌린다.")
     if skipped:
         print("백업에 index.md가 없어 건너뛴 글 %d개:" % len(skipped))
         for s in skipped:
