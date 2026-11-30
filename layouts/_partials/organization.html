@@ -1,0 +1,24 @@
+{{/* 조직구성: 머리말의 leaders, committee, assembly 항목을 카드로 보여 준다 */}}
+{{ with .Params.leaders }}
+<div class="wide leaders">
+  {{ range . }}<div class="leader"><span class="role">{{ .role }}</span><b>{{ .name }}</b><span class="org">{{ .org }}</span></div>{{ end }}
+</div>
+{{ end }}
+{{ with .Params.committee }}
+<h2>{{ .title }}</h2>
+{{ with .note }}<p class="note">{{ . }}</p>{{ end }}
+<div class="wide cards cols-3">
+  {{ range .groups }}<section class="card"><h3>{{ .title }}</h3><ul class="members">{{ range .members }}{{ partial "person.html" . }}{{ end }}</ul></section>{{ end }}
+</div>
+{{ end }}
+{{ with .Params.assembly }}
+<h2>{{ .title }}</h2>
+{{ with .note }}<p class="note">{{ . }}</p>{{ end }}
+<div class="wide cards cols-4">
+  {{ range .regions }}<section class="card">
+    {{ with .logo }}<img class="logo" src="{{ partial "imgsrc.html" (dict "src" . "page" $) }}" alt="" loading="lazy">{{ end }}
+    <h3>{{ .name }}</h3>
+    <ul class="members">{{ range .members }}{{ partial "person.html" . }}{{ end }}</ul>
+  </section>{{ end }}
+</div>
+{{ end }}

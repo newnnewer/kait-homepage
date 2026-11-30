@@ -6,6 +6,9 @@
     {{ partial "content.html" . }}
     {{/* 머리말의 images 항목(소식지처럼 이미지를 여러 장 올리는 글)을 순서대로 보여 준다 */}}
     {{ range .Params.images }}<img src="{{ partial "imgsrc.html" (dict "src" . "page" $) }}" alt="" loading="lazy">{{ end }}
+    {{/* 칸으로 나눠 저장한 페이지: 조직구성 명단, 포스터 카드 */}}
+    {{ if .Params.leaders }}{{ partial "organization.html" . }}{{ end }}
+    {{ if .Params.posters }}{{ partial "posters.html" . }}{{ end }}
   </div>
 </article>
 {{ end }}

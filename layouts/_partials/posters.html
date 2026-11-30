@@ -1,0 +1,8 @@
+{{/* 포스터 카드: 머리말의 posters 항목(포스터 한 장 + 링크 목록)을 한 줄에 3장씩 보여 준다 */}}
+<div class="wide posters">
+  {{ range .Params.posters }}{{ $item := . }}<section class="poster">
+    <h2>{{ .title }}</h2>
+    {{ with .image }}<a href="{{ $item.link }}"><img src="{{ partial "imgsrc.html" (dict "src" . "page" $) }}" alt="" loading="lazy"></a>{{ end }}
+    <ul>{{ range .links }}<li><a href="{{ .url }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noopener"{{ end }}>{{ .text }}</a></li>{{ end }}</ul>
+  </section>{{ end }}
+</div>

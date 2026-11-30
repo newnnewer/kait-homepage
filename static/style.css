@@ -28,3 +28,42 @@ h2 { font-size:1.2rem; margin:40px 0 12px; }
 .post-list time { color:var(--muted); font-size:.88rem; }
 .site-footer { max-width:880px; margin:0 auto; padding:20px 16px 40px; border-top:1px solid var(--line);
   color:var(--muted); font-size:.88rem; }
+
+/* 넓게 쓰는 영역: 데스크톱에서 본문 폭(880px)보다 넓게 펼친다 */
+.wide { width:min(1160px, calc(100vw - 48px)); position:relative; left:50%; transform:translateX(-50%); }
+.note { color:var(--muted); margin:-4px 0 16px; }
+
+/* 조직구성 */
+.leaders { display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; margin:32px 0 8px; }
+.leader { display:flex; flex-direction:column; align-items:center; gap:2px; padding:20px 12px; text-align:center;
+  border:1px solid var(--line); border-top:4px solid var(--accent); border-radius:8px; }
+.leader b { font-size:1.25rem; }
+.role { color:var(--accent); font-size:.86rem; font-weight:600; }
+.org { color:var(--muted); font-size:.9rem; }
+.cards { display:grid; gap:16px; align-items:start; }
+.cols-3 { grid-template-columns:repeat(3, 1fr); }
+.cols-4 { grid-template-columns:repeat(4, 1fr); }
+.card { padding:16px 18px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+.card h3 { margin:0 0 8px; font-size:1.05rem; }
+.body .card img.logo { height:34px; width:auto; max-width:100%; object-fit:contain; object-position:left; margin:0 0 10px; }
+.members { list-style:none; margin:0; padding:0; }
+.members li { padding:5px 0; border-top:1px solid var(--line); line-height:1.5; }
+.members li:first-child { border-top:0; }
+.members .role { display:inline-block; min-width:3.2em; }
+.members .org { display:block; }
+
+/* 포스터 카드 */
+.posters { display:grid; grid-template-columns:repeat(3, 1fr); gap:28px 24px; align-items:start; margin-top:24px; }
+.poster h2 { margin:0 0 10px; }
+.body .poster img { width:100%; margin:0; border:1px solid var(--line); border-radius:6px; }
+.poster ul { list-style:none; margin:12px 0 0; padding:10px 14px; background:#f4f6fa; border-radius:8px; }
+.poster li { padding:3px 0; }
+
+@media (max-width: 900px) {
+  .leaders, .cols-4 { grid-template-columns:repeat(2, 1fr); }
+  .cols-3, .posters { grid-template-columns:repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .wide { width:auto; left:auto; transform:none; }
+  .cols-3, .cols-4, .posters { grid-template-columns:1fr; }
+}
