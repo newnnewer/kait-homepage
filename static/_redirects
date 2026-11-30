@@ -4,6 +4,9 @@
 # 목록 페이지
 /정보교육소식지  /infoletter/  301
 
+# 페이지
+/sfpc-history  /sfpc/history/  301
+
 # 게시글 (Wix의 /post/제목 → 게시판/날짜)
 # 게시글 시작 (tools/migrate_posts.py가 다시 쓴다. 직접 고치지 않는다)
 /post/공지-및-안내  /notice/20210226/  301
