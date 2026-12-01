@@ -73,7 +73,7 @@ disableKinds = ["taxonomy", "term", "rss", "sitemap"]
   weight = 1
 [[menus.main]]
   parent = "sfpc"
-  name = "SFPC 역사"
+  name = "역대 SFPC"
   url = "/sfpc/history/"
   weight = 2
 [[menus.main]]

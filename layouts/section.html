@@ -6,7 +6,8 @@
 {{ else }}
 {{/* 그 밖의 묶음(SFPC, 정보교사한마당): 그 폴더의 _index.md 내용을 보여 준다 */}}
 <div class="body">
-  {{ partial "content.html" . }}
+  {{ partial "callout.html" . }}
+    {{ partial "content.html" . }}
   {{ if .Params.posters }}{{ partial "posters.html" . }}{{ end }}
 </div>
 {{ end }}

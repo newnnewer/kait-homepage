@@ -57,6 +57,13 @@ h2 { font-size:1.2rem; margin:40px 0 12px; }
 .topics h3 { color:var(--blue); font-size:1.15rem; }
 .topics ul { margin:0; padding-left:1.2em; }
 .topics li { padding:4px 0; }
+/* 안내 상자(머리말의 callout) */
+.callout { display:flex; flex-wrap:wrap; gap:16px 24px; align-items:center; justify-content:space-between;
+  margin:16px 0 8px; padding:24px 28px; border-radius:24px; background:var(--panel); }
+.callout > div { flex:1 1 320px; }
+.callout b { font-size:1.25rem; }
+.callout p { margin:6px 0 0; }
+.callout .btn { margin:0; white-space:nowrap; }
 /* 연표(주요 연혁) */
 .timeline.card { margin-top:24px; padding:8px 28px; }
 .timeline section { display:grid; grid-template-columns:150px minmax(0, 1fr); gap:8px 16px; padding:18px 0; border-top:1px solid var(--line); }

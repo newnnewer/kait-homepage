@@ -3,6 +3,7 @@
   <h1>{{ .Title }}</h1>
   {{ if not .Date.IsZero }}<p class="meta"><time>{{ .Date | time.Format "2006년 1월 2일" }}</time>{{ with .Parent }}{{ if not .IsHome }} · <a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end }}</p>{{ end }}
   <div class="body">
+    {{ partial "callout.html" . }}
     {{ partial "content.html" . }}
     {{/* 머리말의 images 항목(소식지처럼 이미지를 여러 장 올리는 글)을 순서대로 보여 준다 */}}
     {{ range .Params.images }}<img src="{{ partial "imgsrc.html" (dict "src" . "page" $) }}" alt="" loading="lazy">{{ end }}
