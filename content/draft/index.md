@@ -2,7 +2,10 @@
 title: "메인 페이지 초안"
 layout: "homedraft"
 # 메인 페이지 초안. 확인이 끝나면 내용을 content/_index.md 로, 틀을 layouts/home.html 로 옮기고 이 폴더는 지운다.
-logo: "/images/d0bac7_c7ad754dcffc4275ad4d4d7635cfd8e3~mv2.png"
+# 맨 위 큰 글씨. headline_accent 는 강조색으로 보인다.
+tagline: "17개 시도 정보 교과 연구회가 함께합니다"
+headline: "모든 학생을 위한"
+headline_accent: "정보 교육"
 # 첫 화면의 큰 카드
 cards:
   - title: "정보교사한마당"

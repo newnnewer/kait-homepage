@@ -1,10 +1,11 @@
 {{/* 메인 페이지 초안 틀. 확인이 끝나면 home.html 로 옮긴다. */}}
 {{ define "main" }}
 <div class="body home">
-  <section class="hero">
-    {{ with .Params.logo }}<img class="hero-logo" src="{{ partial "imgsrc.html" (dict "src" . "page" $) }}" alt="{{ site.Title }}">{{ end }}
+  <section class="hero wide">
+    {{ with .Params.tagline }}<p class="tag">{{ . }}</p>{{ end }}
+    <h1>{{ .Params.headline }} <span>{{ .Params.headline_accent }}</span></h1>
     {{ partial "content.html" . }}
-    <p><a class="more" href="{{ "/about/" | relURL }}">연합회 소개 더 보기 →</a></p>
+    <a class="btn" href="{{ "/about/" | relURL }}">연합회 소개 →</a>
   </section>
 
   {{ with .Params.cards }}
