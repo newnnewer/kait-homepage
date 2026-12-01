@@ -14,7 +14,7 @@ cards:
     url: "/conference/2026/"
     image: "/conference/2026/images/d0bac7_78ebdae26ef44e45b6d4a3569b0bf817~mv2.png"
   - title: "SFPC"
-    text: "School Friends Programming Challenge. 프로그래밍에 관심 있는 학생이라면 누구나 도전할 수 있는 문제 해결 챌린지입니다."
+    text: "프로그래밍에 관심 있는 학생이라면 누구나 도전할 수 있는 문제 해결 챌린지입니다."
     link_text: "SFPC 보기"
     url: "/sfpc/"
     image: "/sfpc/images/d0bac7_a743faff13f743948d18bc245ef1914c~mv2.png"
@@ -38,4 +38,4 @@ partners:
   - { name: "CODE.ORG", url: "https://code.org/" }
 ---
 
-한국정보교사연합회는 정보(Informatics) 교과목을 가르치며, 소프트웨어 교육과 인공지능 교육 시대를 선도하고 있는 대한민국 정보(정보⋅컴퓨터) 교사 대표 조직입니다.
+한국정보교사연합회(KAIT)는 정보(Informatics) 교과를 가르치는 대한민국 정보(정보·컴퓨터) 교사의 대표 조직입니다. 인공지능 시대를 살아갈 모든 학생에게 필요한 정보 교육을 학교 현장에서 이끌어 가고 있습니다.
