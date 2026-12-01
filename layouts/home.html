@@ -1,5 +1,49 @@
+{{/* 메인 페이지. 문구·카드·협력 기관은 content/_index.md 머리말에서 고친다. */}}
 {{ define "main" }}
-<article class="body">{{ partial "content.html" . }}</article>
-<h2>최근 글</h2>
-{{ partial "postlist.html" (first 5 (where site.RegularPages "Section" "in" site.Params.boards)) }}
+<div class="body home">
+  <section class="hero wide">
+    {{ with .Params.tagline }}<p class="tag">{{ . }}</p>{{ end }}
+    <h1>{{ .Params.headline }} <span>{{ .Params.headline_accent }}</span></h1>
+    {{ partial "content.html" . }}
+    <a class="btn" href="{{ "/about/" | relURL }}">연합회 소개 →</a>
+  </section>
+
+  {{ with .Params.cards }}
+  <section class="home-cards wide">
+    {{ range . }}
+    <a class="home-card" href="{{ .url }}">
+      {{ with .image }}<img src="{{ . }}" alt="" loading="lazy">{{ end }}
+      <span class="txt"><b>{{ .title }}</b><span>{{ .text }}</span><span class="more">{{ .link_text }} →</span></span>
+    </a>
+    {{ end }}
+  </section>
+  {{ end }}
+
+  <section class="home-cols wide">
+    <div>
+      <h2>공지사항 <a class="more" href="{{ "/notice/" | relURL }}">더 보기 →</a></h2>
+      <ul class="home-list">
+        {{ range first 6 (where site.RegularPages "Section" "notice") }}
+        <li><a href="{{ .RelPermalink }}"><span class="t">{{ .Title }}</span><time>{{ .Date | time.Format "2006.01.02" }}</time></a></li>
+        {{ end }}
+      </ul>
+    </div>
+    <div>
+      <h2>정보교육소식지 <a class="more" href="{{ "/infoletter/" | relURL }}">더 보기 →</a></h2>
+      {{ range first 1 (where site.RegularPages "Section" "infoletter") }}{{ $p := . }}
+      <a class="home-cover" href="{{ .RelPermalink }}">
+        {{ with .Params.images }}<img src="{{ partial "imgsrc.html" (dict "src" (index . 0) "page" $p) }}" alt="" loading="lazy">{{ end }}
+        <span>{{ .Title }}</span>
+      </a>
+      {{ end }}
+    </div>
+  </section>
+
+  {{ with .Params.partners }}
+  <section class="partners">
+    <h2>협력 기관</h2>
+    <p>{{ range . }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>{{ end }}</p>
+  </section>
+  {{ end }}
+</div>
 {{ end }}
