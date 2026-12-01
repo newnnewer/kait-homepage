@@ -29,6 +29,11 @@ disableKinds = ["taxonomy", "term", "rss", "sitemap"]
   weight = 1
 [[menus.main]]
   parent = "about"
+  name = "연합회 소개"
+  url = "/about/"
+  weight = 0
+[[menus.main]]
+  parent = "about"
   name = "조직구성"
   url = "/organization/"
   weight = 1

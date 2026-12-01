@@ -29,9 +29,9 @@
     </div>
     <div>
       <h2>정보교육소식지 <a class="more" href="{{ "/infoletter/" | relURL }}">더 보기 →</a></h2>
-      {{ range first 1 (where site.RegularPages "Section" "infoletter") }}
+      {{ range first 1 (where site.RegularPages "Section" "infoletter") }}{{ $p := . }}
       <a class="home-cover" href="{{ .RelPermalink }}">
-        {{ with .Params.images }}<img src="{{ partial "imgsrc.html" (dict "src" (index . 0) "page" $.Page) }}" alt="" loading="lazy">{{ end }}
+        {{ with .Params.images }}<img src="{{ partial "imgsrc.html" (dict "src" (index . 0) "page" $p) }}" alt="" loading="lazy">{{ end }}
         <span>{{ .Title }}</span>
       </a>
       {{ end }}
