@@ -59,11 +59,12 @@ h2 { font-size:1.2rem; margin:40px 0 12px; }
 .topics li { padding:4px 0; }
 /* 연표(주요 연혁) */
 .timeline.card { margin-top:24px; padding:8px 28px; }
-.timeline section { display:grid; grid-template-columns:96px minmax(0, 1fr); gap:8px 16px; padding:18px 0; border-top:1px solid var(--line); }
+.timeline section { display:grid; grid-template-columns:150px minmax(0, 1fr); gap:8px 16px; padding:18px 0; border-top:1px solid var(--line); }
 .timeline section:first-child { border-top:0; }
-.timeline h2 { margin:0; font-size:1.5rem; font-weight:800; color:var(--blue); line-height:1.4; }
+.timeline h2 { margin:0; font-size:1.3rem; white-space:nowrap; font-weight:800; color:var(--blue); line-height:1.4; }
 .timeline ul { list-style:none; margin:0; padding:0; }
 .timeline li { display:grid; grid-template-columns:3.2em minmax(0, 1fr); padding:4px 0; }
+.timeline li.nomonth { grid-template-columns:minmax(0, 1fr); }
 .timeline .m { color:var(--muted); font-size:.9rem; padding-top:.1em; }
 .cols-3 { grid-template-columns:repeat(3, 1fr); }
 .cols-4 { grid-template-columns:repeat(4, 1fr); }
