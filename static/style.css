@@ -30,11 +30,11 @@ h2 { font-size:1.2rem; margin:40px 0 12px; }
 .video { aspect-ratio:16/9; margin:16px 0; }
 .video iframe { width:100%; height:100%; border:0; }
 .post-list { list-style:none; margin:0; padding:0; }
-.post-list a { display:grid; grid-template-columns:96px 1fr; grid-template-rows:auto auto; column-gap:16px;
+.post-list a { display:grid; grid-template-columns:96px minmax(0, 1fr); grid-template-rows:auto auto; column-gap:16px;
   padding:14px 16px; margin-bottom:10px; background:#fff; border-radius:16px; color:var(--fg); text-decoration:none; }
 .post-list img, .post-list .noimg { grid-row:1 / 3; width:96px; height:72px; object-fit:cover; object-position:top;
   background:var(--panel); border-radius:10px; }
-.post-list .t { font-weight:600; align-self:end; }
+.post-list .t { font-weight:600; align-self:end; overflow-wrap:anywhere; }
 .post-list time { color:var(--muted); font-size:.88rem; }
 .site-footer { max-width:880px; margin:0 auto; padding:20px 16px 40px; border-top:1px solid var(--line);
   color:var(--muted); font-size:.88rem; }
@@ -92,7 +92,7 @@ h2 { font-size:1.2rem; margin:40px 0 12px; }
   color:var(--fg); text-decoration:none; }
 .home-card:hover { box-shadow:0 6px 20px rgba(35,38,43,.08); }
 .body .home-card img { flex:none; width:150px; height:190px; object-fit:contain; margin:0; }
-.home-card .txt { display:flex; flex-direction:column; gap:8px; }
+.home-card .txt { display:flex; flex-direction:column; gap:8px; min-width:0; }
 .home-card b { font-size:1.3rem; }
 .home-card .more { color:var(--accent); }
 .home-cols { display:grid; grid-template-columns:2fr 1fr; gap:40px; }
@@ -125,5 +125,7 @@ h2 { font-size:1.2rem; margin:40px 0 12px; }
   .wide { width:auto; left:auto; transform:none; }
   .cols-3, .cols-4, .posters { grid-template-columns:1fr; }
   .body h2[id^="명예의-전당"] ~ ul:not(h2[id^="수상팀"] ~ ul) { columns:1; }
+  .home-card { flex-direction:column; align-items:flex-start; }
+  .hero { padding:40px 20px; }
   .posters.small { grid-template-columns:repeat(2, 1fr); }
 }
