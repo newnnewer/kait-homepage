@@ -29,12 +29,12 @@ partners:
   - { name: "한국교육과정평가원", url: "http://www.kice.re.kr/" }
   - { name: "한국교육개발원", url: "https://www.kedi.re.kr/" }
   - { name: "한국교육방송공사", url: "https://www.ebssw.kr/" }
-  - { name: "한국비버챌린지", url: "https://www.bebras.kr/" }
+  - { name: "한국비버정보교육연합", url: "https://www.bebras.kr/" }
   - { name: "한국디지털교육협회", url: "https://www.kefa.or.kr/" }
   - { name: "삼성전자", url: "https://www.juniorsoftwareacademy.com/" }
   - { name: "넥슨재단", url: "https://nexonfoundation.org/" }
   - { name: "미국컴퓨터과학교사협회(CSTA)", url: "https://csteachers.org/" }
-  - { name: "Corcord 콘소시움", url: "https://concord.org/" }
+  - { name: "Concord 컨소시엄", url: "https://concord.org/" }
   - { name: "CODE.ORG", url: "https://code.org/" }
 ---
 
