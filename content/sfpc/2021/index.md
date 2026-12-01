@@ -82,6 +82,6 @@ SFPC 운영을 위해 애써주신 정보선생님입니다.
 
 ![a.jpg](images/d0bac7_0e12981110ad499ab38684f9f13001f7~mv2.jpg)
 
-* [2021 SFPC 도전하기 해설영상](https://www.youtube.com/playlist?list=PLA3BiFRc9ApmUmo9nytaA5JEeRrWze6aT)
+* [2021 SFPC 도전하기 해설영상](https://www.youtube.com/playlist?list=PLA3BiFRc9ApkKG86zy2dPne0maYrEStWi)
 
 [KAIT 2021 SFPC 제주 스코어 보드](https://sfpc.kr/spotboard/2021sfpc/)

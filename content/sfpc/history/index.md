@@ -9,7 +9,7 @@ posters:
     links:
       - { text: "보러 가기", url: "/sfpc/2021/" }
       - { text: "기출 문항", url: "https://drive.google.com/drive/folders/1qet_qKW0UQxbjLaJhKl_njd6-1sM_ryj?usp=sharing" }
-      - { text: "도전하기 해설영상", url: "https://youtube.com/playlist?list=PLA3BiFRc9ApmUmo9nytaA5JEeRrWze6aT" }
+      - { text: "도전하기 해설영상", url: "https://youtube.com/playlist?list=PLA3BiFRc9ApkKG86zy2dPne0maYrEStWi" }
       - { text: "스코어 보드", url: "https://sfpc.kr/2021sfpc/" }
   - title: "2022 SFPC"
     image: "images/d0bac7_0c225c0fdf7c4b9bb1453a250903a300~mv2.png"
