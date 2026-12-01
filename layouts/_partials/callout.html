@@ -1,7 +1,7 @@
 {{/* 머리말의 callout 항목: 눈에 띄는 안내 상자(제목, 설명, 단추). SFPC 참가 신청 안내에 쓴다. */}}
-{{ with .Params.callout }}
+{{ with .Params.callout }}{{ if .title }}
 <section class="callout">
   <div><b>{{ .title }}</b>{{ with .text }}<p>{{ . }}</p>{{ end }}</div>
-  {{ with .url }}<a class="btn" href="{{ . }}"{{ if hasPrefix . "http" }} target="_blank" rel="noopener"{{ end }}>{{ $.Params.callout.link_text }} →</a>{{ end }}
+  {{ if and .url .link_text }}{{ with .url }}<a class="btn" href="{{ . }}"{{ if hasPrefix . "http" }} target="_blank" rel="noopener"{{ end }}>{{ $.Params.callout.link_text }} →</a>{{ end }}{{ end }}
 </section>
-{{ end }}
+{{ end }}{{ end }}

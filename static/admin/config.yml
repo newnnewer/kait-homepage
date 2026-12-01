@@ -53,3 +53,212 @@ collections:
         hint: 여러 장을 한 번에 올릴 수 있습니다. 위에서부터 순서대로 보입니다.
       - { label: 덧붙이는 글, name: body, widget: markdown, required: false }
       - { label: 옛 주소, name: original_url, widget: hidden, required: false }
+
+  # 페이지: 글이 아니라 한 장짜리 페이지들. 페이지마다 고칠 수 있는 칸이 다르다.
+  # 메뉴는 여기서 고칠 수 없다(hugo.toml 의 [[menus.main]]).
+  - name: pages
+    label: 페이지
+    label_singular: 페이지
+    # 페이지에 올리는 그림은 그 페이지 폴더의 images/ 에 저장된다
+    media_folder: images
+    public_folder: images
+    files:
+      - name: home
+        label: 메인
+        file: content/_index.md
+        fields:
+          - { label: 제목, name: title, widget: hidden }
+          - { label: 옛 주소, name: original_url, widget: hidden, required: false }
+          - { label: 작은 문구, name: tagline, widget: string, required: false, hint: "큰 글씨 위에 작게 보이는 문구" }
+          - { label: 큰 글씨, name: headline, widget: string }
+          - { label: 큰 글씨(강조색), name: headline_accent, widget: string, required: false, hint: "큰 글씨 뒤에 강조색으로 이어지는 부분" }
+          - { label: 소개 문단, name: body, widget: markdown, hint: "큰 글씨 아래에 보이는 한 문단" }
+          - label: 큰 카드
+            name: cards
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - { label: 제목, name: title, widget: string }
+              - { label: 설명, name: text, widget: text }
+              - { label: 링크 글자, name: link_text, widget: string }
+              - { label: 링크 주소, name: url, widget: string, hint: "사이트 안의 주소는 /sfpc/ 처럼 적는다" }
+              - { label: 둘째 링크 글자, name: link2_text, widget: string, required: false }
+              - { label: 둘째 링크 주소, name: link2_url, widget: string, required: false }
+              - { label: 그림, name: image, widget: image, required: false }
+          - label: 협력 기관
+            name: partners
+            widget: list
+            summary: "{{name}}"
+            fields:
+              - { label: 이름, name: name, widget: string }
+              - { label: 주소, name: url, widget: string }
+
+      - name: about
+        label: 연합회 소개
+        file: content/about/index.md
+        fields:
+          - { label: 제목, name: title, widget: string }
+          - { label: 옛 주소, name: original_url, widget: hidden, required: false }
+          - { label: 본문, name: body, widget: markdown }
+
+      - name: organization
+        label: 조직구성
+        file: content/organization/index.md
+        fields:
+          - { label: 제목, name: title, widget: string }
+          - { label: 옛 주소, name: original_url, widget: hidden, required: false }
+          - { label: 맨 위 그림과 글, name: body, widget: markdown, required: false, hint: "조직도 그림이 들어 있다" }
+          - label: 회장과 수석
+            name: leaders
+            widget: list
+            summary: "{{role}} {{name}}"
+            hint: "맨 윗줄에 큰 카드로 보인다"
+            fields: &person
+              - { label: 직책, name: role, widget: string }
+              - { label: 이름, name: name, widget: string }
+              - { label: 소속, name: org, widget: string, required: false }
+          - label: 운영위원회
+            name: committee
+            widget: object
+            fields:
+              - { label: 제목, name: title, widget: string }
+              - { label: 설명, name: note, widget: string, required: false }
+              - label: 묶음
+                name: groups
+                widget: list
+                summary: "{{title}}"
+                fields:
+                  - { label: 묶음 제목, name: title, widget: string }
+                  - { label: 명단, name: members, widget: list, summary: "{{role}} {{name}}", fields: *person }
+          - label: 시도 교과연구회
+            name: assembly
+            widget: object
+            fields:
+              - { label: 제목, name: title, widget: string }
+              - { label: 설명, name: note, widget: string, required: false }
+              - label: 시도
+                name: regions
+                widget: list
+                summary: "{{name}}"
+                fields:
+                  - { label: 시도 이름, name: name, widget: string }
+                  - { label: 교육청 로고, name: logo, widget: image, required: false, hint: "여백이 없는 가로형 로고를 쓴다" }
+                  - { label: 명단, name: members, widget: list, summary: "{{role}} {{name}}", fields: *person }
+
+      - name: history
+        label: 주요 연혁
+        file: content/history/index.md
+        fields:
+          - { label: 제목, name: title, widget: string }
+          - { label: 옛 주소, name: original_url, widget: hidden, required: false }
+          - { label: 첫 문장, name: body, widget: markdown, required: false }
+          - label: 연혁
+            name: timeline
+            widget: list
+            summary: "{{year}}"
+            fields:
+              - { label: 연도, name: year, widget: string, hint: "2021 ~ 2026 처럼 기간을 적어도 된다" }
+              - label: 그해의 일
+                name: items
+                widget: list
+                summary: "{{month}} {{text}}"
+                fields:
+                  - { label: 월, name: month, widget: string, required: false, hint: "숫자만 적는다(예: 3). 없으면 비워 둔다" }
+                  - { label: 내용, name: text, widget: string, hint: "링크는 [글자](주소) 로 적는다" }
+
+      - name: works
+        label: 주요활동
+        file: content/works/index.md
+        fields:
+          - { label: 제목, name: title, widget: string }
+          - { label: 옛 주소, name: original_url, widget: hidden, required: false }
+          - { label: 첫 문장, name: body, widget: markdown, required: false }
+          - label: 활동 카드
+            name: topics
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - { label: 카드 제목, name: title, widget: string }
+              - { label: 항목, name: items, widget: list, field: { label: 항목, name: item, widget: string }, hint: "링크는 [글자](주소) 로 적는다" }
+
+      - name: sfpc
+        label: SFPC
+        file: content/sfpc/_index.md
+        fields:
+          - { label: 제목, name: title, widget: string }
+          - { label: 옛 주소, name: original_url, widget: hidden, required: false }
+          - label: 맨 위 안내 상자
+            name: callout
+            widget: object
+            required: false
+            hint: "참가 신청 안내처럼 눈에 띄어야 하는 내용. 제목을 비우면 상자가 보이지 않는다"
+            fields:
+              - { label: 제목, name: title, widget: string, required: false }
+              - { label: 설명, name: text, widget: text, required: false }
+              - { label: 단추 글자, name: link_text, widget: string, required: false }
+              - { label: 단추 주소, name: url, widget: string, required: false }
+          - { label: 본문, name: body, widget: markdown }
+
+      - name: sfpc_history
+        label: 역대 SFPC
+        file: content/sfpc/history/index.md
+        fields:
+          - { label: 제목, name: title, widget: string }
+          - { label: 옛 주소, name: original_url, widget: hidden, required: false }
+          - { label: 맨 위 그림과 글, name: body, widget: markdown, required: false }
+          - label: 대회 카드
+            name: posters
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - { label: 제목, name: title, widget: string }
+              - { label: 포스터, name: image, widget: image }
+              - { label: 포스터를 누르면 갈 주소, name: link, widget: string }
+              - label: 링크 목록
+                name: links
+                widget: list
+                summary: "{{text}}"
+                fields:
+                  - { label: 글자, name: text, widget: string }
+                  - { label: 주소, name: url, widget: string }
+
+      - name: conference
+        label: 역대 컨퍼런스
+        file: content/conference/_index.md
+        fields:
+          - { label: 제목, name: title, widget: string }
+          - { label: 옛 주소, name: original_url, widget: hidden, required: false }
+          - { label: 맨 위 글, name: body, widget: markdown, required: false }
+          - label: 행사 카드
+            name: posters
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - { label: 제목, name: title, widget: string }
+              - { label: 포스터, name: image, widget: image }
+              - { label: 포스터를 누르면 갈 주소, name: link, widget: string }
+
+      - name: book
+        label: 추천도서
+        file: content/book/index.md
+        fields:
+          - { label: 제목, name: title, widget: string }
+          - { label: 옛 주소, name: original_url, widget: hidden, required: false }
+          - { label: 작은 카드, name: posters_small, widget: hidden, default: true }
+          - { label: 맨 위 글, name: body, widget: markdown, required: false }
+          - label: 책
+            name: posters
+            widget: list
+            summary: "{{alt}}"
+            fields:
+              - { label: 책 이름, name: alt, widget: string, required: false, hint: "화면에는 보이지 않고 그림 설명으로 쓰인다" }
+              - { label: 표지, name: image, widget: image }
+              - { label: 서점 주소, name: link, widget: string }
+
+      - name: website
+        label: 웹사이트
+        file: content/website/index.md
+        fields:
+          - { label: 제목, name: title, widget: string }
+          - { label: 옛 주소, name: original_url, widget: hidden, required: false }
+          - { label: 본문, name: body, widget: markdown }
