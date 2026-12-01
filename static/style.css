@@ -55,7 +55,8 @@ h2 { font-size:1.2rem; margin:40px 0 12px; }
 .cols-4 { grid-template-columns:repeat(4, 1fr); }
 .card { padding:18px 20px; border-radius:20px; background:#fff; }
 .card h3 { margin:0 0 8px; font-size:1.05rem; }
-.body .card img.logo { height:34px; width:auto; max-width:100%; object-fit:contain; object-position:left; margin:0 0 10px; }
+/* 교육청 로고: 가로·세로 비율이 제각각이라 같은 크기의 칸(190×44) 안에 맞춰 넣는다 */
+.body .card img.logo { width:190px; max-width:100%; height:44px; object-fit:contain; object-position:left center; margin:0 0 10px; }
 .members { list-style:none; margin:0; padding:0; }
 .members li { padding:5px 0; border-top:1px solid var(--line); line-height:1.5; }
 .members li:first-child { border-top:0; }
