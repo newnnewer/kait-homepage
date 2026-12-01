@@ -10,6 +10,7 @@
     {{ if .Params.leaders }}{{ partial "organization.html" . }}{{ end }}
     {{ if .Params.posters }}{{ partial "posters.html" . }}{{ end }}
     {{ if .Params.topics }}{{ partial "topics.html" . }}{{ end }}
+    {{ if .Params.timeline }}{{ partial "timeline.html" . }}{{ end }}
   </div>
 </article>
 {{ end }}

@@ -1,0 +1,6 @@
+{{/* 머리말의 timeline 항목(해마다 한 묶음)을 연표로 보여 준다. 주요 연혁 페이지에서 쓴다. */}}
+<div class="timeline card">
+  {{ range .Params.timeline }}
+  <section><h2>{{ .year }}</h2><ul>{{ range .items }}<li><span class="m">{{ with .month }}{{ . }}월{{ end }}</span><span>{{ .text | $.RenderString }}</span></li>{{ end }}</ul></section>
+  {{ end }}
+</div>
