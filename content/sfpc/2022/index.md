@@ -25,6 +25,10 @@ original_url: "https://www.kait.re.kr/2022sfpc-summary"
 
 ![(연장포스터)KAIT 2022 SFPC 경북.png](images/d0bac7_9abdbe5a51754799afd6af5484c07df2~mv2.png)
 
+## 스케치 영상
+
+https://youtu.be/gbFOXnmZtOM
+
 ## 문항 및 해설영상
 
 * [2022 SFPC  기출 문항](https://drive.google.com/drive/folders/1RcVNc4crrFp3_VvH17VP0mBS2q1j3RLQ)
@@ -34,6 +38,10 @@ original_url: "https://www.kait.re.kr/2022sfpc-summary"
 ## 참가 현황(총 406팀, 1022명 참가)
 
 ![KAIT 2022 SFPC 경북 참가현황.png](images/d0bac7_dbf588cabd2649b2a2289ac0cfd33faf~mv2.png)
+
+## 중계영상
+
+https://youtu.be/dgRe2i1rSvk
 
 ## 명예의 전당
 

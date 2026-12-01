@@ -30,6 +30,10 @@ original_url: "https://www.kait.re.kr/2024sfpc-summary"
 
 ![](images/d0bac7_471ed208791c4068b0f454b96dfd9320~mv2.jpg)
 
+## 스케치 영상
+
+https://youtu.be/bEJ4r08tEhI
+
 ## 문항 및 해설영상
 
 * [2024 SFPC  기출 문항](https://drive.google.com/drive/folders/1_lucVfG-OVcL0DDuZNzCPV5j8wVUQQfT?usp=sharing)
@@ -39,6 +43,10 @@ original_url: "https://www.kait.re.kr/2024sfpc-summary"
 ## 참가 현황(총 581팀, 1661명 참가)
 
 ![참가현황.jpg](images/d0bac7_a3097f2aff1d451fb0583773051c48ef~mv2.jpg)
+
+## 중계영상
+
+https://youtu.be/nlsUPQy0nnI
 
 ## 명예의 전당
 

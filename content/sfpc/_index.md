@@ -43,6 +43,10 @@ original_url: "https://www.kait.re.kr/sfpc"
 
 ![슬라이드1.PNG](images/d0bac7_8063335b9c734fb3a71334910e809527~mv2.png)
 
+## 스케치 영상
+
+https://youtu.be/zsfe44N_4D8
+
 ## 문항 및 해설영상
 
 * [2025 SFPC  기출 문항](https://drive.google.com/drive/folders/1HT8arC6Yc4mtItiXFne5u0fjeYD_tK2-?usp=sharing)
@@ -54,6 +58,10 @@ original_url: "https://www.kait.re.kr/sfpc"
 ## 참가 현황(총 330팀, 1027명 참가)
 
 ![2025.png](images/d0bac7_e11576ba49674780aa2bfd59ff576df9~mv2.png)
+
+## 중계 영상
+
+https://youtu.be/rgYvbsDHt1A
 
 ## 명예의 전당
 

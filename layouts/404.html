@@ -1,0 +1,12 @@
+{{/* 없는 주소로 들어왔을 때 보여 주는 안내 */}}
+{{ define "main" }}
+<h1>페이지를 찾을 수 없습니다</h1>
+<div class="body">
+  <p>주소가 바뀌었거나 없어진 페이지입니다. 아래에서 찾아보세요.</p>
+  <ul>
+    <li><a href="{{ "/" | relURL }}">첫 화면</a></li>
+    <li><a href="{{ "/notice/" | relURL }}">공지사항</a></li>
+    <li><a href="{{ "/infoletter/" | relURL }}">정보교육소식지</a></li>
+  </ul>
+</div>
+{{ end }}

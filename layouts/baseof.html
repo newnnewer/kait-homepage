@@ -4,16 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {{ if site.Params.noindex }}<meta name="robots" content="noindex, nofollow">{{ end }}
-  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else if eq .Kind "404" }}페이지를 찾을 수 없습니다 | {{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
   <link rel="stylesheet" href="{{ "style.css" | relURL }}">
 </head>
 <body>
   <header class="site-header">
     <a class="site-name" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+    {{/* 좁은 화면에서는 이 단추를 눌러야 메뉴가 펼쳐진다 */}}
+    <button class="menu-toggle" type="button" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.parentNode.classList.toggle('open'))">메뉴</button>
     <nav>
       {{ range site.Menus.main }}
+      {{/* 하위 메뉴의 페이지를 보고 있으면 상위 메뉴도 강조한다 */}}
+      {{ $on := false }}{{ range .Children }}{{ if eq $.RelPermalink .URL }}{{ $on = true }}{{ end }}{{ end }}
       <div class="menu-item">
-        <a href="{{ .URL }}"{{ if hasPrefix .URL "http" }} target="_blank" rel="noopener"{{ else if eq $.RelPermalink .URL }} aria-current="page"{{ end }}>{{ .Name }}</a>
+        <a href="{{ .URL }}"{{ if hasPrefix .URL "http" }} target="_blank" rel="noopener"{{ else if or $on (eq $.RelPermalink .URL) }} aria-current="page"{{ end }}>{{ .Name }}</a>
         {{ if .HasChildren }}<div class="submenu">{{ range .Children }}<a href="{{ .URL }}"{{ if eq $.RelPermalink .URL }} aria-current="page"{{ end }}>{{ .Name }}</a>{{ end }}</div>{{ end }}
       </div>
       {{ end }}

@@ -34,6 +34,8 @@ original_url: "https://www.kait.re.kr/2021sfpc-summary"
 
 ![kait2021SFPC(01.17.).png](images/d0bac7_a0eb54bad5f94fcdb484b815377511d3~mv2.png)
 
+https://youtu.be/z1FW-TU1jMY
+
 ## 문항 및 해설영상
 
 * [2021 SFPC  기출 문항](https://drive.google.com/drive/folders/1qet_qKW0UQxbjLaJhKl_njd6-1sM_ryj?usp=sharing)
@@ -41,6 +43,14 @@ original_url: "https://www.kait.re.kr/2021sfpc-summary"
 ## 참가 현황(총 165팀, 488명 참가)
 
 ![20221230_085032.png](images/d0bac7_d208685be7834474a37df43bcfa277ba~mv2.png)
+
+## 축사
+
+https://youtu.be/hQYX6_5XiOs
+
+## 중계영상
+
+https://youtu.be/bTgD9daYdpE
 
 ## 명예의 전당
 

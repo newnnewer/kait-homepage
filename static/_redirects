@@ -34,6 +34,7 @@
 /bookmark  /website/  301
 /members  /  301
 /resource  /  301
+/blank-1  /  301
 /blank-1/*  /  301
 /temp  /notice/  301
 /temp/categories/infoletter  /infoletter/  301

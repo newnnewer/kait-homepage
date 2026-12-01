@@ -12,6 +12,8 @@ nav a { color:var(--fg); text-decoration:none; }
 nav a[aria-current] { color:var(--accent); font-weight:600; }
 /* 하위 메뉴: 데스크톱에서는 마우스를 올리면 펼쳐지고, 좁은 화면에서는 항상 펼쳐 둔다 */
 .menu-item { position:relative; }
+.menu-toggle { display:none; padding:4px 12px; font:inherit; color:var(--fg); background:#fff;
+  border:1px solid var(--line); border-radius:6px; cursor:pointer; }
 .submenu { display:none; position:absolute; top:100%; left:-12px; z-index:10; min-width:150px; padding:8px 0;
   background:#fff; border:1px solid var(--line); border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,.08); }
 .submenu a { display:block; padding:6px 14px; white-space:nowrap; }
@@ -67,11 +69,17 @@ h2 { font-size:1.2rem; margin:40px 0 12px; }
 
 .posters.small { grid-template-columns:repeat(5, 1fr); gap:20px; }
 .body > ul, .body > ol { padding-left:1.4em; }
+/* SFPC 명예의 전당 명단("명예의 전당" 제목과 "수상팀" 제목 사이의 목록)은 두 단으로 나눈다 */
+.body h2[id^="명예의-전당"] ~ ul:not(h2[id^="수상팀"] ~ ul) { columns:2; column-gap:40px; }
+.body h2[id^="명예의-전당"] ~ ul li { break-inside:avoid; }
 
 @media (max-width: 900px) {
   .posters.small { grid-template-columns:repeat(3, 1fr); }
-  .site-header { flex-direction:column; align-items:flex-start; }
-  nav { gap:6px 16px; align-items:flex-start; }
+  /* 좁은 화면: 메뉴를 접어 두고 "메뉴" 단추를 누르면 펼친다 */
+  .site-header { align-items:center; }
+  .menu-toggle { display:block; }
+  nav { display:none; flex-basis:100%; gap:6px 16px; align-items:flex-start; }
+  .site-header.open nav { display:flex; }
   .submenu { display:flex; flex-direction:column; position:static; min-width:0; padding:0 0 4px; border:0; box-shadow:none; }
   .submenu a { padding:0; font-size:.88rem; color:var(--muted); }
   .leaders, .cols-4 { grid-template-columns:repeat(2, 1fr); }
@@ -80,5 +88,6 @@ h2 { font-size:1.2rem; margin:40px 0 12px; }
 @media (max-width: 560px) {
   .wide { width:auto; left:auto; transform:none; }
   .cols-3, .cols-4, .posters { grid-template-columns:1fr; }
+  .body h2[id^="명예의-전당"] ~ ul:not(h2[id^="수상팀"] ~ ul) { columns:1; }
   .posters.small { grid-template-columns:repeat(2, 1fr); }
 }

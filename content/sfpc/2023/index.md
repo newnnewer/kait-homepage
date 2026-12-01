@@ -31,6 +31,10 @@ original_url: "https://www.kait.re.kr/2023sfpc-summary"
 
 ![p.png](images/d0bac7_ee51171932fe47b5b7db529434aa747a~mv2.png)
 
+## 스케치 영상
+
+https://youtu.be/sPuadB3fcKo
+
 ## 문항 및 해설영상
 
 * [2023 SFPC  기출 문항](https://drive.google.com/drive/folders/1nBzjNISEsYEXe1jiy_ETuU6ixbZGMk-C?usp=sharing)
@@ -40,6 +44,10 @@ original_url: "https://www.kait.re.kr/2023sfpc-summary"
 ## 참가 현황(총 626팀, 1600명 참가)
 
 ![2023s_edited.jpg](images/d0bac7_0936d9ebb301437796d20aba60c75f99~mv2.jpg)
+
+## 중계영상
+
+https://youtu.be/Oux3wDUvVp4
 
 ## 명예의 전당
 
