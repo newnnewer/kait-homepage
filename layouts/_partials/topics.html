@@ -1,0 +1,4 @@
+{{/* 머리말의 topics 항목(제목 + 항목 목록)을 카드로 보여 준다. 주요활동 페이지에서 쓴다. */}}
+<div class="cards cols-2 topics">
+  {{ range .Params.topics }}<section class="card"><h3>{{ .title }}</h3><ul>{{ range .items }}<li>{{ . | $.RenderString }}</li>{{ end }}</ul></section>{{ end }}
+</div>

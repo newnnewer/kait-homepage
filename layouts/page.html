@@ -9,6 +9,7 @@
     {{/* 칸으로 나눠 저장한 페이지: 조직구성 명단, 포스터 카드 */}}
     {{ if .Params.leaders }}{{ partial "organization.html" . }}{{ end }}
     {{ if .Params.posters }}{{ partial "posters.html" . }}{{ end }}
+    {{ if .Params.topics }}{{ partial "topics.html" . }}{{ end }}
   </div>
 </article>
 {{ end }}
