@@ -74,7 +74,7 @@ https://youtu.be/dgRe2i1rSvk
 
 ## 수상팀
 
-[KAIT 2022 SFPC 경북 스코어 보드](https://sfpc.kr/spotboard/2022sfpc/)
+[KAIT 2022 SFPC 경북 스코어 보드](https://sfpc.kr/2022sfpc/)
 
 ![2022 SFPC 수상팀 명단.png](images/d0bac7_c499050c01c447b9a9fcc173ca17fe6c~mv2.png)
 
