@@ -140,7 +140,7 @@ assembly:
         - { role: "회장", org: "제주여자상업고등학교", name: "이유경" }
         - { role: "총무", org: "제주동중학교", name: "김미현" }
     - name: "충남"
-      logo: "images/d0bac7_0fb30ecafc0e4e76be77e79e331dbc67~mv2.gif"
+      logo: "images/chungnam.png"
       members:
         - { role: "회장", org: "충남천안교육청", name: "차덕환" }
         - { role: "부회장", org: "모산중학교", name: "조미옥" }
