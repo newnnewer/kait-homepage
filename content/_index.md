@@ -14,9 +14,12 @@ cards:
     url: "/conference/2026/"
     image: "/conference/2026/images/d0bac7_78ebdae26ef44e45b6d4a3569b0bf817~mv2.png"
   - title: "SFPC"
-    text: "프로그래밍에 관심 있는 학생이라면 누구나 도전할 수 있는 문제 해결 챌린지입니다."
+    text: "2026 SFPC 충북 참가 신청을 받고 있습니다(2027년 1월 3일까지). 프로그래밍에 관심 있는 학생이라면 누구나 도전할 수 있는 문제 해결 챌린지입니다."
     link_text: "SFPC 보기"
     url: "/sfpc/"
+    # 둘째 링크(없어도 된다). 접수가 끝나면 text 의 신청 안내 문장을 지운다.
+    link2_text: "SFPC 플랫폼에서 신청하기"
+    link2_url: "https://sfpc.kr"
     image: "/sfpc/images/d0bac7_a743faff13f743948d18bc245ef1914c~mv2.png"
 # 협력 기관
 partners:

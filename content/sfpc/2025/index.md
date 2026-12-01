@@ -113,7 +113,7 @@ https://youtu.be/rgYvbsDHt1A
 
 ## [수상팀](https://youtu.be/N0jy7OsP4pY)
 
-[KAIT 2025 SFPC 세종 스코어 보드](https://youtu.be/N0jy7OsP4pY)
+[KAIT 2025 SFPC 세종 스코어보드](https://youtu.be/N0jy7OsP4pY)
 
 ![cats.jpg](images/d0bac7_1cf3905883b8455b974f344b6627ff66~mv2.jpg)
 

@@ -85,7 +85,7 @@ https://youtu.be/Oux3wDUvVp4
 
 ## 수상팀
 
-[KAIT 2023 SFPC 전북 스코어 보드](https://sfpc.kr/2023sfpc/)
+[KAIT 2023 SFPC 전북 스코어보드](https://sfpc.kr/2023sfpc/)
 
 ![시상내역3.png](images/d0bac7_2c2701026bde47ceaffe600edd21e004~mv2.png)
 

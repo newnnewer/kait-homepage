@@ -86,7 +86,7 @@ https://youtu.be/nlsUPQy0nnI
 
 ## 수상팀
 
-[KAIT 2024 SFPC 충남 스코어 보드](https://sfpc.kr/2024sfpc/)
+[KAIT 2024 SFPC 충남 스코어보드](https://sfpc.kr/2024sfpc/)
 
 ![수상팀.jpg](images/d0bac7_3f81f13f3c3a4d7d9b896511931153dc~mv2.jpg)
 

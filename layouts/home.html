@@ -11,10 +11,12 @@
   {{ with .Params.cards }}
   <section class="home-cards wide">
     {{ range . }}
-    <a class="home-card" href="{{ .url }}">
-      {{ with .image }}<img src="{{ . }}" alt="" loading="lazy">{{ end }}
-      <span class="txt"><b>{{ .title }}</b><span>{{ .text }}</span><span class="more">{{ .link_text }} →</span></span>
-    </a>
+    {{ $c := . }}
+    <div class="home-card">
+      {{ with .image }}<a class="pic" href="{{ $c.url }}" tabindex="-1" aria-hidden="true"><img src="{{ . }}" alt="" loading="lazy"></a>{{ end }}
+      <span class="txt"><b>{{ .title }}</b><span>{{ .text }}</span>
+        <span class="links"><a class="more" href="{{ .url }}">{{ .link_text }} →</a>{{ if .link2_url }}<a class="more" href="{{ .link2_url }}"{{ if hasPrefix .link2_url "http" }} target="_blank" rel="noopener"{{ end }}>{{ .link2_text }} →</a>{{ end }}</span></span>
+    </div>
     {{ end }}
   </section>
   {{ end }}

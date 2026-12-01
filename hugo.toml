@@ -77,6 +77,11 @@ disableKinds = ["taxonomy", "term", "rss", "sitemap"]
   url = "/sfpc/history/"
   weight = 2
 [[menus.main]]
+  parent = "sfpc"
+  name = "SFPC 플랫폼"
+  url = "https://sfpc.kr"
+  weight = 3
+[[menus.main]]
   identifier = "bookmark"
   name = "북마크"
   url = "/book/"
