@@ -24,17 +24,12 @@ disableKinds = ["taxonomy", "term", "rss", "sitemap"]
 # identifier 는 하위 메뉴가 parent 로 가리키는 이름이다.
 [[menus.main]]
   identifier = "about"
-  name = "소개"
+  name = "KAIT 소개"
   url = "/organization/"
   weight = 1
 [[menus.main]]
   parent = "about"
-  name = "연합회 소개"
-  url = "/about/"
-  weight = 0
-[[menus.main]]
-  parent = "about"
-  name = "조직구성"
+  name = "조직 구성"
   url = "/organization/"
   weight = 1
 [[menus.main]]
@@ -42,6 +37,11 @@ disableKinds = ["taxonomy", "term", "rss", "sitemap"]
   name = "주요 연혁"
   url = "/history/"
   weight = 2
+[[menus.main]]
+  parent = "about"
+  name = "연합회 소개"
+  url = "/about/"
+  weight = 3
 [[menus.main]]
   name = "주요활동"
   url = "/works/"
@@ -53,33 +53,33 @@ disableKinds = ["taxonomy", "term", "rss", "sitemap"]
   weight = 3
 [[menus.main]]
   parent = "conference"
-  name = "2026"
+  name = "2026 한마당"
   url = "/conference/2026/"
   weight = 1
 [[menus.main]]
   parent = "conference"
-  name = "역대 컨퍼런스"
+  name = "한마당 아카이브"
   url = "/conference/"
   weight = 2
 [[menus.main]]
-  identifier = "sfpc"
-  name = "SFPC"
-  url = "/sfpc/"
+  identifier = "community"
+  name = "커뮤니티"
+  url = "/notice/"
   weight = 4
 [[menus.main]]
-  parent = "sfpc"
-  name = "SFPC"
-  url = "/sfpc/"
+  parent = "community"
+  name = "공지사항"
+  url = "/notice/"
   weight = 1
 [[menus.main]]
-  parent = "sfpc"
-  name = "역대 SFPC"
-  url = "/sfpc/history/"
+  parent = "community"
+  name = "정보교육소식지"
+  url = "/infoletter/"
   weight = 2
 [[menus.main]]
-  parent = "sfpc"
-  name = "SFPC 플랫폼"
-  url = "https://sfpc.kr"
+  parent = "community"
+  name = "KAIT 유튜브"
+  url = "https://www.youtube.com/@kaiteachers"
   weight = 3
 [[menus.main]]
   identifier = "bookmark"
@@ -97,14 +97,22 @@ disableKinds = ["taxonomy", "term", "rss", "sitemap"]
   url = "/website/"
   weight = 2
 [[menus.main]]
-  name = "공지사항"
-  url = "/notice/"
+  identifier = "sfpc"
+  name = "학교친구프로그래밍챌린지(SFPC)"
+  url = "/sfpc/"
   weight = 6
 [[menus.main]]
-  name = "정보교육소식지"
-  url = "/infoletter/"
-  weight = 7
+  parent = "sfpc"
+  name = "2026 SFPC"
+  url = "/sfpc/"
+  weight = 1
 [[menus.main]]
-  name = "KAIT 유튜브"
-  url = "https://www.youtube.com/@kaiteachers"
-  weight = 8
+  parent = "sfpc"
+  name = "SFPC 플랫폼"
+  url = "https://sfpc.kr"
+  weight = 2
+[[menus.main]]
+  parent = "sfpc"
+  name = "SFPC 아카이브"
+  url = "/sfpc/history/"
+  weight = 3

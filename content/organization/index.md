@@ -1,5 +1,5 @@
 ---
-title: "조직구성"
+title: "조직 구성"
 original_url: "https://www.kait.re.kr/organization"
 # 맨 윗줄 카드: 회장과 수석
 leaders:

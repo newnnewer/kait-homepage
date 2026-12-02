@@ -54,6 +54,6 @@ callout:
 
 [![XL.jfif](images/d0bac7_47b379c375a949bf88487d7947ecae85~mv2.jpg)](/sfpc/textbook/)
 
-## [역대 SFPC 보기](/sfpc/history/)
+## [SFPC 아카이브 보기](/sfpc/history/)
 
 * 2021(제주), 2022(경북), 2023(전북), 2024(충남), 2025(세종) SFPC의 기출 문항과 해설영상을 확인할 수 있습니다.

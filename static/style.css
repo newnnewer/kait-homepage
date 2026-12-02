@@ -14,6 +14,7 @@ nav a { color:var(--fg); text-decoration:none; font-weight:500; }
 nav a[aria-current] { color:var(--accent); font-weight:700; }
 /* 하위 메뉴: 데스크톱에서는 마우스를 올리면 펼쳐지고, 좁은 화면에서는 항상 펼쳐 둔다 */
 .menu-item { position:relative; }
+.menu-item > a { white-space:nowrap; }
 .menu-toggle { display:none; padding:6px 16px; font:inherit; font-weight:700; color:var(--fg); background:#fff;
   border:1px solid var(--line); border-radius:999px; cursor:pointer; }
 .submenu { display:none; position:absolute; top:100%; left:-12px; z-index:10; min-width:150px; padding:8px 0;
@@ -117,6 +118,7 @@ h2 { font-size:1.2rem; margin:40px 0 12px; }
 .home-card .links { display:flex; flex-wrap:wrap; gap:6px 20px; }
 .body .home-card img { flex:none; width:150px; height:190px; object-fit:contain; margin:0; }
 .home-card .txt { display:flex; flex-direction:column; gap:8px; min-width:0; }
+.home-card .when { font-size:.92rem; color:var(--muted); }
 .home-card b { font-size:1.3rem; }
 .home-card .more { color:var(--accent); white-space:normal; }
 .home-cols { display:grid; grid-template-columns:2fr 1fr; gap:40px; }

@@ -14,7 +14,7 @@
     {{ $c := . }}
     <div class="home-card">
       {{ with .image }}<a class="pic" href="{{ $c.url }}" tabindex="-1" aria-hidden="true"><img src="{{ . }}" alt="" loading="lazy"></a>{{ end }}
-      <span class="txt"><b>{{ .title }}</b><span>{{ .text }}</span>
+      <span class="txt"><b>{{ .title }}</b><span>{{ .text }}</span>{{ with .when }}<span class="when">{{ . }}</span>{{ end }}
         <span class="links"><a class="more" href="{{ .url }}">{{ .link_text }} →</a>{{ if .link2_url }}<a class="more" href="{{ .link2_url }}"{{ if hasPrefix .link2_url "http" }} target="_blank" rel="noopener"{{ end }}>{{ .link2_text }} →</a>{{ end }}</span></span>
     </div>
     {{ end }}

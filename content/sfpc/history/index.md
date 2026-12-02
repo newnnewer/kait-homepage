@@ -1,5 +1,5 @@
 ---
-title: "역대 SFPC"
+title: "SFPC 아카이브"
 original_url: "https://www.kait.re.kr/sfpc-history"
 # 포스터 카드: 연도마다 포스터 한 장과 링크 목록
 posters:

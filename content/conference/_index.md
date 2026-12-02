@@ -1,5 +1,5 @@
 ---
-title: "역대 컨퍼런스"
+title: "한마당 아카이브"
 original_url: "https://www.kait.re.kr/역대한마당"
 # 포스터 카드: 연도마다 포스터 한 장과 누르면 갈 곳
 posters:

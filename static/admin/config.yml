@@ -80,6 +80,7 @@ collections:
             fields:
               - { label: 제목, name: title, widget: string }
               - { label: 설명, name: text, widget: text }
+              - { label: 일시와 장소, name: when, widget: string, required: false, hint: "설명 아래 한 줄로 보인다. 비워도 된다" }
               - { label: 링크 글자, name: link_text, widget: string }
               - { label: 링크 주소, name: url, widget: string, hint: "사이트 안의 주소는 /sfpc/ 처럼 적는다" }
               - { label: 둘째 링크 글자, name: link2_text, widget: string, required: false }
@@ -102,7 +103,7 @@ collections:
           - { label: 본문, name: body, widget: markdown }
 
       - name: organization
-        label: 조직구성
+        label: 조직 구성
         file: content/organization/index.md
         fields:
           - { label: 제목, name: title, widget: string }
@@ -200,7 +201,7 @@ collections:
           - { label: 본문, name: body, widget: markdown }
 
       - name: sfpc_history
-        label: 역대 SFPC
+        label: SFPC 아카이브
         file: content/sfpc/history/index.md
         fields:
           - { label: 제목, name: title, widget: string }
@@ -223,7 +224,7 @@ collections:
                   - { label: 주소, name: url, widget: string }
 
       - name: conference
-        label: 역대 컨퍼런스
+        label: 한마당 아카이브
         file: content/conference/_index.md
         fields:
           - { label: 제목, name: title, widget: string }
