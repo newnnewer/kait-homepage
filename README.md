@@ -43,12 +43,12 @@ Hugo로 사이트를 다시 만들어 게시한다(1~2분).
 `content/_index.md`의 머리말에서 고친다.
 - `tagline`, `headline`, `headline_accent`: 맨 위의 작은 문구와 큰 글씨(`headline_accent`는 강조색)
 - 본문: 큰 글씨 아래의 소개 한 문단
-- `cards`: 큰 카드(제목 `title`, 설명 `text`, 링크 글자 `link_text`, 주소 `url`, 그림 `image`)
+- `cards`: 큰 카드(제목 `title`, 설명 `text`, 일시와 장소 `when`(없어도 된다), 링크 글자 `link_text`, 주소 `url`, 그림 `image`)
 - `partners`: 협력 기관(이름 `name`, 주소 `url`)
 공지사항 6개와 최근 소식지 표지는 자동으로 나온다.
 
 ## 칸으로 나눠 저장하는 페이지
-- 조직구성(`content/organization/index.md`): 머리말의 `leaders`, `committee`, `assembly`에 직책·이름·소속을 적는다.
+- 조직 구성(`content/organization/index.md`): 머리말의 `leaders`, `committee`, `assembly`에 직책·이름·소속을 적는다.
 - 포스터 카드(SFPC 아카이브, 한마당 아카이브, 추천도서): 머리말의 `posters` 또는 `posters_small`에 그림과 링크를 적는다.
 
 ## 디자인
