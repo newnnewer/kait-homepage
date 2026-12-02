@@ -6,7 +6,7 @@ backend:
   repo: newnnewer/kait-homepage
   branch: main
 
-site_url: https://new.kait.re.kr
+site_url: https://kait.re.kr
 locale: ko
 
 # 게시판 밖에서 올리는 파일이 들어가는 곳 (게시판 글의 이미지는 글 폴더에 저장된다)

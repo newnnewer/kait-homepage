@@ -21,7 +21,7 @@ Hugo로 사이트를 다시 만들어 게시한다(1~2분).
   - `style.css` 모양. 색은 맨 위 `:root` 줄의 이름들(--accent 등)만 바꾸면 사이트 전체가 바뀐다
   - `logo.png` 머리 부분의 로고
   - `_redirects` 옛 주소 → 새 주소 표
-  - `_headers`, `robots.txt` 검색 차단(임시 주소에 있는 동안만)
+  - `_headers` 시험 주소와 기본 주소의 검색 차단
   - `admin/` Sveltia CMS 편집기(`/admin/`으로 접속). 설정은 `admin/config.yml`
   - `uploads/` 편집기가 글 폴더 밖에 올린 파일
 - `tools/` 옮기기 도구. `migrate_posts.py`가 Wix 백업의 게시글을 `content/`로 옮기고 `_redirects`의 게시글 부분과 `posts_map.csv`(옛 주소 → 새 주소 표)를 만든다
@@ -77,8 +77,7 @@ http://localhost:1313 을 연다.
 - 출력 폴더: `public`
 - 환경 변수: `HUGO_VERSION` = `0.169.0`
 
-## 도메인을 연결할 때
-- `layouts/baseof.html` 바닥의 "시험판" 글자를 지운다.
-- `hugo.toml`의 `noindex`를 `false`로 바꾼다.
-- `static/_headers`와 `static/robots.txt`를 지운다.
-- `static/_redirects`에 옛 주소 → 새 주소 표가 모두 들어 있는지 확인한다.
+## 검색 차단
+- 정식 주소 kait.re.kr 은 검색에 잡힌다.
+- 시험 주소(new.kait.re.kr)와 Cloudflare 기본 주소(kait-homepage.pages.dev)는 `static/_headers`에서 막아 둔다.
+- `static/_redirects`에 Wix 시절의 옛 주소 → 새 주소 표가 들어 있다. 글을 지우면 그 글의 줄도 고친다.

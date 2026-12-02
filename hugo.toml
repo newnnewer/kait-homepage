@@ -15,8 +15,8 @@ disableKinds = ["taxonomy", "term", "rss", "sitemap"]
 # 글 주소는 폴더 이름 그대로다: content/notice/20260303/ → /notice/20260303/
 
 [params]
-  # 임시 주소에 있는 동안 true. 도메인을 연결할 때 false로 바꾼다.
-  noindex = true
+  # true 로 바꾸면 모든 화면에 검색 차단 표시가 들어간다. 평소에는 false.
+  noindex = false
   # 글이 들어가는 게시판(content 아래 폴더 이름)
   boards = ["notice", "infoletter"]
 
