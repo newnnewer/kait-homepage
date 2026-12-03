@@ -1,0 +1,56 @@
+# 저장소(main)가 바뀔 때마다 GitHub가 사이트를 만들어 GitHub Pages에 올린다.
+# 손으로 다시 돌리려면: 저장소 > Actions > "사이트 만들어 올리기" > Run workflow
+name: 사이트 만들어 올리기
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 올리는 작업이 겹치지 않게 한 번에 하나씩 한다.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  HUGO_VERSION: 0.169.0
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 저장소 가져오기
+        uses: actions/checkout@v7
+      - name: GitHub Pages 준비
+        uses: actions/configure-pages@v6
+      - name: Hugo 설치
+        run: |
+          curl -sSL -o "${RUNNER_TEMP}/hugo.tar.gz" \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
+          mkdir -p "${HOME}/.local/hugo"
+          tar -C "${HOME}/.local/hugo" -xzf "${RUNNER_TEMP}/hugo.tar.gz"
+          echo "${HOME}/.local/hugo" >> "${GITHUB_PATH}"
+      - name: 사이트 만들기
+        run: hugo
+      - name: 옛 주소 넘김 페이지 만들기
+        run: python3 tools/make_redirects.py static/_redirects public
+      - name: 만든 사이트 넘기기
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: GitHub Pages에 올리기
+        id: deployment
+        uses: actions/deploy-pages@v5
