@@ -20,7 +20,7 @@ cards:
     link_text: "SFPC 보기"
     url: "/sfpc/"
     # 둘째 링크(없어도 된다). 접수가 끝나면 link2_text 를 고치거나 지운다.
-    link2_text: "SFPC 플랫폼에서 신청하기"
+    link2_text: "SFPC:ON에서 신청하기"
     link2_url: "https://sfpc.kr"
     image: "/sfpc/images/d0bac7_a743faff13f743948d18bc245ef1914c~mv2.png"
 # 협력 기관
