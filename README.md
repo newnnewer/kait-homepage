@@ -20,6 +20,7 @@ Hugo로 사이트를 다시 만들어 GitHub Pages에 게시한다(1분쯤).
 - `static/` 그대로 올라가는 파일
   - `style.css` 모양. 색은 맨 위 `:root` 줄의 이름들(--accent 등)만 바꾸면 사이트 전체가 바뀐다
   - `logo.png` 머리 부분의 로고
+  - `favicon.png`, `favicon.ico`, `apple-touch-icon.png` 브라우저 탭과 휴대폰 홈 화면에 나오는 작은 그림(KAIT 심볼)
   - `_redirects` 옛 주소 → 새 주소 표(아래 "옛 주소 넘김")
   - `admin/` Sveltia CMS 편집기(`/admin/`으로 접속). 설정은 `admin/config.yml`
   - `uploads/` 편집기가 글 폴더 밖에 올린 파일

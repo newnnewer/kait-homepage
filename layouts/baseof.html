@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {{ if site.Params.noindex }}<meta name="robots" content="noindex, nofollow">{{ end }}
   <title>{{ if .IsHome }}{{ site.Title }}{{ else if eq .Kind "404" }}페이지를 찾을 수 없습니다 | {{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+  {{/* 브라우저 탭에 나오는 작은 그림(파비콘). 그림은 static/ 의 favicon.png, favicon.ico, apple-touch-icon.png */}}
+  <link rel="icon" type="image/png" href="{{ "favicon.png" | relURL }}">
+  <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
   {{/* 글꼴(Gothic A1). 불러오지 못하면 컴퓨터에 있는 글꼴로 보인다. */}}
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800&display=swap">
