@@ -1,7 +1,0 @@
-# 시험 주소와 Cloudflare 기본 주소는 검색에 잡히지 않게 한다.
-# 정식 주소(kait.re.kr)에는 적용되지 않는다.
-https://kait-homepage.pages.dev/*
-  X-Robots-Tag: noindex, nofollow
-
-https://new.kait.re.kr/*
-  X-Robots-Tag: noindex, nofollow

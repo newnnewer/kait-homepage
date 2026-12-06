@@ -1,7 +1,7 @@
 # KAIT 홈페이지 (kait.re.kr) 원본
 
-한국정보교사연합회 홈페이지의 원본이다. 이 저장소가 바뀌면 Cloudflare Pages가
-Hugo로 사이트를 다시 만들어 게시한다(1~2분).
+한국정보교사연합회 홈페이지의 원본이다. 이 저장소의 main 이 바뀌면 GitHub Actions가
+Hugo로 사이트를 다시 만들어 GitHub Pages에 게시한다(1분쯤).
 
 ## 폴더 구조
 - `content/` 글과 페이지. 폴더 하나가 글 하나다.
@@ -20,11 +20,11 @@ Hugo로 사이트를 다시 만들어 게시한다(1~2분).
 - `static/` 그대로 올라가는 파일
   - `style.css` 모양. 색은 맨 위 `:root` 줄의 이름들(--accent 등)만 바꾸면 사이트 전체가 바뀐다
   - `logo.png` 머리 부분의 로고
-  - `_redirects` 옛 주소 → 새 주소 표
-  - `_headers` 시험 주소와 기본 주소의 검색 차단
+  - `_redirects` 옛 주소 → 새 주소 표(아래 "옛 주소 넘김")
   - `admin/` Sveltia CMS 편집기(`/admin/`으로 접속). 설정은 `admin/config.yml`
   - `uploads/` 편집기가 글 폴더 밖에 올린 파일
-- `tools/` 옮기기 도구. `migrate_posts.py`가 Wix 백업의 게시글을 `content/`로 옮기고 `_redirects`의 게시글 부분과 `posts_map.csv`(옛 주소 → 새 주소 표)를 만든다
+- `.github/workflows/pages.yml` "사이트 만들어 올리기". main 이 바뀌면 GitHub가 Hugo로 사이트를 만들어 GitHub Pages에 올린다
+- `tools/` 도구. `make_redirects.py`는 사이트를 만들 때마다 `_redirects`를 읽어 옛 주소마다 새 주소로 이동하는 페이지를 만든다. `migrate_posts.py`가 Wix 백업의 게시글을 `content/`로 옮기고 `_redirects`의 게시글 부분과 `posts_map.csv`(옛 주소 → 새 주소 표)를 만든다
 - `hugo.toml` 사이트 설정(이름, 메뉴, 게시판 목록)
 
 편집기는 Sveltia CMS를 쓴다(2026-11-30 결정). 편집기에는 세 묶음이 있다.
@@ -72,12 +72,17 @@ original_url: "..."           # Wix에서 옮긴 글의 옛 주소(넘김 표를
 Hugo(extended)를 설치한 뒤 이 폴더에서 `hugo server`를 실행하고
 http://localhost:1313 을 연다.
 
-## Cloudflare Pages 설정
-- 빌드 명령: `hugo`
-- 출력 폴더: `public`
-- 환경 변수: `HUGO_VERSION` = `0.169.0`
+## GitHub Pages 설정
+- 저장소 Settings > Pages: Source 는 `GitHub Actions`, Custom domain 은 `kait.re.kr`, Enforce HTTPS 켬
+- Hugo 버전은 `.github/workflows/pages.yml`의 `HUGO_VERSION`(지금 `0.169.0`)에서 정한다.
+- 올린 뒤 사이트 만들기가 성공했는지는 저장소의 Actions 탭에서 본다. 실패하면 사이트는 직전 상태로 유지된다.
+- 도메인의 DNS는 Cloudflare에서 관리한다. kait.re.kr 의 A 네 줄(185.199.108.153 ~ 185.199.111.153)과
+  www 의 CNAME(계정이름.github.io)은 모두 "DNS 전용(회색 구름)"으로 둔다. 프록시를 켜면 학교 망에서 막힌다.
+- www.kait.re.kr 로 들어오면 GitHub가 kait.re.kr 로 넘겨 준다.
 
-## 검색 차단
-- 정식 주소 kait.re.kr 은 검색에 잡힌다.
-- 시험 주소(new.kait.re.kr)와 Cloudflare 기본 주소(kait-homepage.pages.dev)는 `static/_headers`에서 막아 둔다.
-- `static/_redirects`에 Wix 시절의 옛 주소 → 새 주소 표가 들어 있다. 글을 지우면 그 글의 줄도 고친다.
+## 옛 주소 넘김
+- `static/_redirects`에 Wix 시절의 옛 주소 → 새 주소 표가 들어 있다. 표는 이 파일 한 곳에서만 관리한다.
+- GitHub Pages는 이 파일을 직접 읽지 못한다. 그래서 `tools/make_redirects.py`가 옛 주소마다
+  "새 주소로 이동"하는 작은 페이지를 만들어 넣는다.
+- 폴더 아래 전부를 넘기는 규칙(`*`가 들어간 줄)은 이 방식으로는 동작하지 않아 건너뛴다.
+- 글을 지우면 그 글의 줄도 고친다.

@@ -1,4 +1,4 @@
-# 옛 주소 → 새 주소 (Cloudflare Pages가 읽는 파일)
+# 옛 주소 → 새 주소 (tools/make_redirects.py 가 읽어 옛 주소마다 이동 페이지를 만든다)
 # 형식: 옛주소  새주소  301
 
 # 목록 페이지
